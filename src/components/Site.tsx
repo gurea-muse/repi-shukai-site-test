@@ -367,11 +367,15 @@ export default function Site() {
         <div className="f-grid">
           <p className="note">
             本サイトは、オリジナル3Dモデル「レピ Repi」の非公式ファン集会ページです。
+            <br />
+            アバター製作者様の公式サイトではありません
           </p>
           <p className="copy">
             <b>REPI GATHERING</b>
             <br />
-            2026 レピちゃん集会
+            © 2026 レピちゃん集会. All rights reserved.
+            <br />
+            アバター「レピ REPi」の著作権は治癒様に帰属します。
           </p>
         </div>
       </footer>
