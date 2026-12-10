@@ -294,6 +294,7 @@ export default function Site() {
           <div className="memories-grid">
             <div>
               <h2 className="list-head">MEMORIES <span className="side">PHOTO ARCHIVE</span></h2>
+              <p className="rule-note">集会で撮らせていただいたお写真を、Google Driveにて公開しております。是非ご覧ください。</p>
               <div id="memList">
                 {MEMORIES.length === 0 && (
                   <div className="memory-empty">
