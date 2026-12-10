@@ -638,3 +638,15 @@ footer .copy b { color: var(--foreground); font-weight: 500; }
   .staff-top { padding-inline: 1rem; }
   .staff-top-label { font-size: 0.62rem; letter-spacing: 0.18em; white-space: nowrap; }
 }
+
+/* ---------- ABOUT / MEMORIES (revised page) ---------- */
+.spec-link { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; display: inline-flex; align-items: center; gap: 0.3rem; }
+.about-text { margin-top: 1.4rem; font-family: var(--font-jp); font-size: 0.95rem; line-height: 2; max-width: 42rem; }
+.about-text p + p { margin-top: 1.1rem; }
+.memories-grid { display: grid; grid-template-columns: 1fr auto; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.memory-link { text-decoration: none; box-sizing: border-box; }
+.memory-link .r { display: inline-flex; align-items: center; gap: 0.35rem; }
+@media (max-width: 820px) {
+  .memories-grid { grid-template-columns: 1fr; }
+  .memories-grid .center-img { position: static; margin: 1.2rem auto 0; width: min(240px, 70vw); }
+}

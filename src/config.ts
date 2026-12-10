@@ -36,23 +36,22 @@ export const PHOTO_CONTEST_X_SEARCH_URL =
  */
 export const JUDGING_SHEET_URL = ''
 
-/** 集会のルール */
+/** 集会の基本情報。開催日は固定ではないため、次回日付の自動計算は行いません。 */
 export const GATHERING = {
-  /** 毎月第2土曜日 */
-  weekday: 6, // 0=日 … 6=土
-  weekOfMonth: 2,
-  startHour: 22,
-  endHour: 23,
-  timezone: 'Asia/Tokyo',
-  place: 'VRChat',
-  hashtag: '#Repi3D',
+  frequency: '月に一回',
+  startTime: '22:00',
+  hashtag: '#レピちゃん集会',
 } as const
 
-/** BOOTH — レピ Repi（元のサイトと同じリンク） */
+/** BOOTH — レピ Repi */
 export const BOOTH_URL = 'https://booth.pm/ja/items/9016663'
 
-/**
- * VRChat グループの URL は未確認のため載せない。
- * 識別子（グループ名）だけ表示する。
- */
-export const VRCHAT_GROUP_NAME = 'Group REPI.9762'
+/** VRChatグループ（集会への参加先） */
+export const VRCHAT_GROUP_URL = 'https://vrc.group/REPI.9762'
+
+/** X — 推奨ハッシュタグ「#レピちゃん集会」の検索 */
+export const X_HASHTAG_URL =
+  'https://x.com/search?q=%23%E3%83%AC%E3%83%94%E3%81%A1%E3%82%83%E3%82%93%E9%9B%86%E4%BC%9A&src=hashtag_click'
+
+/** Discord */
+export const DISCORD_URL = 'https://discord.gg/S93mVvz9h4'

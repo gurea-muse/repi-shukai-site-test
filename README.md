@@ -27,8 +27,8 @@ Vite、React、TypeScript、Tailwind CSSで構成された、レピちゃん集�
 
 - `公開手順.md` — GitHub Pagesへの公開手順と運用方法
 - `src/photos/header/` — ヘッダー写真の配置場所
-- `src/config.ts` — 集会ルール、BOOTHのURL、スタッフ専用ページの設定
-- `src/content.ts` — 集会記録、予定の説明、イラストの設定
+- `src/config.ts` — 集会の基本情報、各リンクのURL、スタッフ専用ページの設定
+- `src/content.ts` — 集会での思い出（Google Driveリンク）とイラストの設定
 - `src/components/Site.tsx` — 集会ページ
 - `staff-repi/index.html` — スタッフ専用ページの入口
 - `.github/workflows/deploy.yml` — GitHub Pagesへの自動公開設定
