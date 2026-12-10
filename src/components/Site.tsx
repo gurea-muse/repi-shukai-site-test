@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import {
+  ArrowRight,
   ArrowUpRight,
   Calendar,
+  Camera,
   Clock,
   Hash,
   MapPin,
@@ -263,6 +265,16 @@ export default function Site() {
             <p className="v">{GATHERING.hashtag}</p>
           </div>
         </div>
+        {/* フォトコン特設ページへの導線（相対リンクのため、任意のリポジトリ名配下でも動作します） */}
+        <a className="pc-banner" href="./photocon/">
+          <span className="ic"><Camera className="icon" aria-hidden="true" /></span>
+          <span>
+            <span className="pc-banner-title">レピちゃんフォトコン 特設ページ</span>
+            <span className="sub">PHOTO CONTEST / 応募方法・賞・ルール</span>
+          </span>
+          <span className="pc-banner-period">応募期間 2026.12.12（土）〜12.25（金）23:59</span>
+          <span className="arr"><ArrowRight className="icon" aria-hidden="true" /></span>
+        </a>
       </div>
 
       {/* ABOUT */}
