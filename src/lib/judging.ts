@@ -142,6 +142,23 @@ export function parseResultCsv(text: string): ResultRow[] {
   return out
 }
 
+/**
+ * 結果行を整理する（読み込み時と取り込み時の両方で使う）。
+ * - 審査員名が空で採点もすべて無い行を除く。集計済みCSVを誤って
+ *   取り込んだときに残る行（コメントだけが入る）がこれに当たる。
+ *   審査員名のあるコメントのみの行や、名前が空でも採点のある行は残す。
+ * - 同じ審査員・同じ投稿URLの行は、最後のものだけを残す。
+ *   同じファイルを再取り込みしても点数やコメントが二重にならない。
+ */
+export function cleanResultRows(rows: ResultRow[]): ResultRow[] {
+  const byJudgeUrl = new Map<string, ResultRow>()
+  for (const r of rows) {
+    if (r.judge.trim() === '' && CRITERIA_KEYS.every((k) => r.scores[k] === null)) continue
+    byJudgeUrl.set(`${r.judge}\u0000${r.url}`, r)
+  }
+  return [...byJudgeUrl.values()]
+}
+
 /** エントリー群からカテゴリー一覧（出現順）を得る */
 export function collectCategories(items: { categories: string[] }[]): string[] {
   const list: string[] = []
@@ -221,9 +238,14 @@ export function combineResults(rows: ResultRow[]): CombinedEntry[] {
       totalSum,
       judgeCount,
       totalAvg: judgeCount > 0 ? round1(totalSum / judgeCount) : null,
-      comments: group
-        .filter((g) => g.comment.trim() !== '')
-        .map((g) => ({ judge: g.judge, comment: g.comment })),
+      /* 同じ審査員の同じコメントは1回だけ表示する */
+      comments: [
+        ...new Map(
+          group
+            .filter((g) => g.comment.trim() !== '')
+            .map((g) => [`${g.judge}\u0000${g.comment}`, { judge: g.judge, comment: g.comment }]),
+        ).values(),
+      ],
     })
   }
   return combined

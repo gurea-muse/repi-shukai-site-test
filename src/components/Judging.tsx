@@ -14,6 +14,7 @@ import { downloadTextFile, toCsv } from '../lib/csv'
 import {
   CRITERIA_KEYS,
   CRITERION_LABELS,
+  cleanResultRows,
   collectCategories,
   combineResults,
   emptyScoreSet,
@@ -80,20 +81,23 @@ function loadEntries(): Entry[] {
 function loadResultRows(): ResultRow[] {
   const raw = loadJson<unknown>(LS_RESULTS, [])
   if (!Array.isArray(raw)) return []
-  return raw
-    .map((v) => {
-      const r = asRecord(v)
-      return {
-        judge: asText(r.judge),
-        url: asText(r.url),
-        userName: asText(r.userName),
-        atId: asText(r.atId),
-        categories: asTextList(r.categories),
-        scores: asScoreSet(r.scores),
-        comment: asText(r.comment),
-      }
-    })
-    .filter((e) => e.url !== '')
+  /* 集計済みCSVの残り行や重複行は、再読み込みの時点で自動的に整理される */
+  return cleanResultRows(
+    raw
+      .map((v) => {
+        const r = asRecord(v)
+        return {
+          judge: asText(r.judge),
+          url: asText(r.url),
+          userName: asText(r.userName),
+          atId: asText(r.atId),
+          categories: asTextList(r.categories),
+          scores: asScoreSet(r.scores),
+          comment: asText(r.comment),
+        }
+      })
+      .filter((e) => e.url !== ''),
+  )
 }
 
 function loadScores(): Record<string, ScoreSet> {
@@ -253,7 +257,7 @@ export default function Judging() {
       setNotice(rejectedNote || '結果CSVを読み取れませんでした。ファイルの形式をご確認ください。')
       return
     }
-    setResultRows(merged)
+    setResultRows(cleanResultRows(merged))
     setNotice(
       `結果CSVを取り込みました（${importedFiles}ファイル）。「総合結果」ボタンから結果を表示できます。${rejectedNote}`,
     )
