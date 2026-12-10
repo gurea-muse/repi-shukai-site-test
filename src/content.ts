@@ -3,9 +3,9 @@
  */
 
 export interface MemoryAlbum {
-  /** 開催日（例: '2026.12.12'） */
-  date: string
-  /** その回の題名（例: '第1回 レピちゃん集会'） */
+  /** 開催日（例: '2026.12.12'）。未確認の場合は省略してよい */
+  date?: string
+  /** その回の題名（例: '第一回'） */
   title: string
   /** その回の写真を格納したGoogle Driveフォルダの共有URL */
   driveUrl: string
@@ -14,9 +14,16 @@ export interface MemoryAlbum {
 /**
  * MEMORIES — 集会での思い出。
  * 各開催ごとに写真をGoogle Driveへ格納し、そのフォルダの共有URLを1件ずつ追加してください。
- * 新しい開催が上になるよう、配列の先頭へ追加することを推奨します。
- * 追加例（実際の日付・題名・URLに置き換えてください）:
- * { date: '2026.12.12', title: '第1回 レピちゃん集会', driveUrl: 'https://drive.google.com/drive/folders/フォルダID' },
- * 現在は未登録のため、サイト上では「思い出の写真は準備中です」と表示されます。
+ * 日付は確認できている場合のみ date に入れてください（省略すると題名のみ表示されます）。
+ * 現在は第一回・第二回の2件を登録しています（日付は未確認のため省略）。
  */
-export const MEMORIES: MemoryAlbum[] = []
+export const MEMORIES: MemoryAlbum[] = [
+  {
+    title: '第一回',
+    driveUrl: 'https://drive.google.com/drive/folders/1yvhrDh_q_sYRbBr1vx02h5xTCU5K0L1e?usp=drive_link',
+  },
+  {
+    title: '第二回',
+    driveUrl: 'https://drive.google.com/drive/folders/1ppHNoF6RGx4dKZUgvAN2jrB8gErcY8sz?usp=drive_link',
+  },
+]

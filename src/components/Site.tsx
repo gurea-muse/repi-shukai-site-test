@@ -303,10 +303,10 @@ export default function Site() {
                   </div>
                 )}
                 {MEMORIES.map((mem, idx) => (
-                  <a key={`${mem.date}-${mem.title}`} className="trow rv memory-link" href={mem.driveUrl} target="_blank" rel="noreferrer">
+                  <a key={mem.driveUrl} className="trow rv memory-link" href={mem.driveUrl} target="_blank" rel="noreferrer">
                     <span className="idx">M.{String(idx + 1).padStart(2, '0')}</span>
                     <span className="t">{mem.title}</span>
-                    <span className="r">{mem.date} <ArrowUpRight className="icon" aria-hidden="true" /></span>
+                    <span className="r">{mem.date ? `${mem.date} ` : ''}<ArrowUpRight className="icon" aria-hidden="true" /></span>
                   </a>
                 ))}
               </div>
