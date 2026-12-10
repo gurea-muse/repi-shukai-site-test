@@ -79,11 +79,10 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
 .sec-label b { color: var(--accent); font-weight: 500; }
 
 /* ---------- HERO ---------- */
-/* 2048x1446の写真全体が切れずに見えるよう、横幅いっぱいの同じ比率にする。
-   高さの上限・下限は付けない（付けると上下または左右が切り取られるため）。
-   スマートフォンでも同じ比率で、左右を切らない。写真の下部には大きい題名が重なる */
+/* 横幅いっぱいの16:9。2048x1446の写真は中央を基準に上下が少し切り取られる。
+   スマートフォンでも同じ比率。写真の下部には大きい題名が重なる */
 .hero {
-  position: relative; width: 100%; aspect-ratio: 2048 / 1446;
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
   overflow: hidden; background: #ffffff; color: var(--foreground);
 }
 .hero-top {
@@ -138,7 +137,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
   object-fit: cover; object-position: center;
   opacity: 0;
-  /* ゆっくり拡大すると端が切れるため、写真全体が見えることを優先して拡大しない */
+  /* 拡大演出は付けない。中央基準の切り取りのみ */
   transition: opacity 1.2s ease;
   pointer-events: none; user-select: none;
 }
@@ -175,11 +174,12 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
 }
 .hero-photo-bars span.is-active { background: #e05263; }
 @media (max-width: 640px) {
-  /* 枠は写真の比率のまま高くせず、文字のほうを詰める。下部は題名が写真に重なる */
-  .hero-meta { top: 4.1rem; }
-  .hero-meta .en { font-size: 0.6rem; letter-spacing: 0.18em; }
-  .hero-meta .next { margin-top: 0.5rem; padding: 0.4rem 0.6rem; font-size: 0.7rem; }
-  .hero-photo-status { bottom: 4.6rem; width: 7.5rem; padding: 0.4rem 0.55rem 0.5rem; }
+  /* 16:9の枠に収まるよう文字のほうを詰める。下部は題名が写真に重なる */
+  .hero-meta { top: 3.7rem; }
+  .hero-meta .en { margin-top: 0; font-size: 0.58rem; letter-spacing: 0.14em; }
+  .hero-meta .next { margin-top: 0.35rem; padding: 0.32rem 0.55rem; font-size: 0.68rem; }
+  .hero-title { font-size: 13.5vw; bottom: -1.8vw; }
+  .hero .hero-photo-status { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-photo { transition: none; }
@@ -691,12 +691,12 @@ footer .copy b { color: var(--foreground); font-weight: 500; }
 .pc-period b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.03em; color: var(--accent); }
 .pc-period-full { margin-top: 0.8rem; font-family: var(--font-jp); font-size: 0.85rem; color: var(--muted-fg); letter-spacing: 0.06em; }
 
-/* 特設ページのヘッダー写真がある場合のみ。集会ページと同じ考え方で、
-   2048x1446の写真全体が切れずに見える横幅いっぱいの同じ比率にし、
-   高さの上限・下限も拡大演出も付けない。スマートフォンでも左右を切らない。
-   写真の下部には題名と応募期間が重なる。写真が無い場合は上の文字だけのヘッダーのまま */
+/* 特設ページのヘッダー写真がある場合のみ。集会ページと同じ横幅いっぱいの16:9で、
+   2048x1446の写真は中央を基準に上下が少し切り取られる。拡大演出は付けない。
+   スマートフォンでも同じ比率。写真の下部には題名と応募期間が重なる。
+   写真が無い場合は上の文字だけのヘッダーのまま */
 .pc-hero.has-photos {
-  position: relative; width: 100%; aspect-ratio: 2048 / 1446;
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
   overflow: hidden; background: #171713; color: #ffffff;
 }
 .pc-hero.has-photos .pc-top {
@@ -719,13 +719,13 @@ footer .copy b { color: var(--foreground); font-weight: 500; }
 .pc-hero.has-photos .pc-period-full { color: #ffffff; opacity: 0.9; }
 .pc-hero.has-photos .pc-photo-status { top: 4.5rem; bottom: auto; }
 @media (max-width: 640px) {
-  /* 枠は写真の比率のまま高くせず、文字のほうを詰める */
-  .pc-hero.has-photos .pc-hero-body { padding-bottom: 0.8rem; }
-  .pc-hero.has-photos .pc-kicker { font-size: 0.58rem; letter-spacing: 0.18em; }
-  .pc-hero.has-photos .pc-title { margin-top: 0.35rem; font-size: clamp(1.35rem, 7vw, 2rem); }
-  .pc-hero.has-photos .pc-period { margin-top: 0.55rem; padding: 0.35rem 0.6rem; font-size: 0.7rem; }
-  .pc-hero.has-photos .pc-period-full { margin-top: 0.35rem; font-size: 0.7rem; }
-  .pc-hero.has-photos .pc-photo-status { top: 4.1rem; width: 7.5rem; padding: 0.4rem 0.55rem 0.5rem; }
+  /* 16:9の枠に収まるよう文字のほうを詰める */
+  .pc-hero.has-photos .pc-hero-body { padding-bottom: 0.6rem; }
+  .pc-hero.has-photos .pc-kicker { font-size: 0.56rem; letter-spacing: 0.14em; }
+  .pc-hero.has-photos .pc-title { margin-top: 0.25rem; font-size: clamp(1.2rem, 6.5vw, 1.8rem); }
+  .pc-hero.has-photos .pc-period { margin-top: 0.4rem; padding: 0.28rem 0.55rem; font-size: 0.68rem; }
+  .pc-hero.has-photos .pc-period-full { margin-top: 0.25rem; font-size: 0.68rem; }
+  .pc-hero.has-photos .pc-photo-status { display: none; }
 }
 
 .pc-main { padding-bottom: clamp(4rem, 9vw, 6rem); }
