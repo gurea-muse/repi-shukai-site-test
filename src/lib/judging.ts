@@ -4,7 +4,7 @@
  * リポジトリには含めない。
  */
 import { PHOTO_CONTEST_ROUND_LABEL } from '../config'
-import { parseCsv } from './csv'
+import { parseCsv, parseCsvRaw } from './csv'
 
 /** 審査項目（3項目のみ。テーマ適合は対象外） */
 export const CRITERIA_KEYS = ['charm', 'composition', 'originality'] as const
@@ -102,6 +102,20 @@ export function parseEntriesCsv(text: string): Entry[] {
     })
   }
   return entries
+}
+
+/** 審査員ごとの結果CSVに必須の列名（コメント列が無い旧形式も取り込めるよう、コメントは含めない） */
+export const RESULT_CSV_REQUIRED_HEADERS = ['投稿URL', '魅力', '構図', '独創性'] as const
+
+/**
+ * 結果CSVのヘッダー行を検証する。
+ * 「魅力合計」「合計」「平均」などを持つ集計済みCSVは、審査員ごとの
+ * 結果CSVではないため必須列がそろわず、取り込み対象外になる。
+ */
+export function validateResultCsv(text: string): { ok: boolean; missing: string[] } {
+  const headers = (parseCsvRaw(text)[0] ?? []).map((h) => h.trim())
+  const missing = RESULT_CSV_REQUIRED_HEADERS.filter((h) => !headers.includes(h))
+  return { ok: missing.length === 0, missing }
 }
 
 /** 審査結果CSVを ResultRow 配列に変換する */

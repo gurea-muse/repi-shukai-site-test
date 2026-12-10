@@ -21,6 +21,7 @@ import {
   parseResultCsv,
   resultCsvFilename,
   sortValue,
+  validateResultCsv,
 } from '../lib/judging'
 import type { Entry, ResultRow, ScoreSet, SortDir, SortKey } from '../lib/judging'
 
@@ -228,20 +229,34 @@ export default function Judging() {
     if (files.length === 0) return
     let merged = resultRows
     let added = 0
+    let importedFiles = 0
+    const rejected: string[] = []
     for (const file of files) {
-      const parsed = parseResultCsv(await file.text())
-      for (const row of parsed) {
+      const text = await file.text()
+      /* 集計済みCSVなど、審査員ごとの結果CSVでないものは取り込まない */
+      if (!validateResultCsv(text).ok) {
+        rejected.push(file.name)
+        continue
+      }
+      importedFiles++
+      for (const row of parseResultCsv(text)) {
         added++
         const idx = merged.findIndex((r) => r.judge === row.judge && r.url === row.url)
         merged = idx >= 0 ? merged.map((r, i) => (i === idx ? row : r)) : [...merged, row]
       }
     }
+    const rejectedNote =
+      rejected.length > 0
+        ? `このCSVは取り込めません（${rejected.join('、')}）。審査員ごとの結果CSV（魅力・構図・独創性の列があるもの）を選んでください。集計済みCSVは対象外です。`
+        : ''
     if (added === 0) {
-      setNotice('結果CSVを読み取れませんでした。ファイルの形式をご確認ください。')
+      setNotice(rejectedNote || '結果CSVを読み取れませんでした。ファイルの形式をご確認ください。')
       return
     }
     setResultRows(merged)
-    setNotice(`結果CSVを取り込みました（${files.length}ファイル）。「総合結果」ボタンから結果を表示できます。`)
+    setNotice(
+      `結果CSVを取り込みました（${importedFiles}ファイル）。「総合結果」ボタンから結果を表示できます。${rejectedNote}`,
+    )
   }
 
   function exportResult() {
