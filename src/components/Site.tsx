@@ -52,6 +52,10 @@ function nextGatheringLabel(): string | null {
 
 const NEXT_GATHERING_LABEL = nextGatheringLabel()
 const NEXT_GATHERING_TIME = NEXT_GATHERING.time.trim() || GATHERING.startTime
+// リンク欄の上の帯も、ヘッダーと同じ NEXT_GATHERING 設定から次回開催を表示します
+const MARQUEE_TEXT = NEXT_GATHERING_LABEL
+  ? `次回開催 ${NEXT_GATHERING_LABEL} ${NEXT_GATHERING_TIME}から`
+  : `${GATHERING.frequency} ${GATHERING.startTime}から`
 
 export default function Site() {
   const [headerPhotoIdx, setHeaderPhotoIdx] = useState(0)
@@ -317,8 +321,8 @@ export default function Site() {
         <div className="marquee-track" id="marqueeTrack">
           {[0, 1, 2, 3].map((i) => (
             <span key={i}>
-              <span className="sm">MONTHLY 22:00</span>
-              {GATHERING.hashtag}
+              <span className="sm">{NEXT_GATHERING_LABEL ? 'NEXT' : 'MONTHLY'}</span>
+              {MARQUEE_TEXT}
               <span className="sep"></span>
             </span>
           ))}
