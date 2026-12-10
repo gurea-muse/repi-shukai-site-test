@@ -367,12 +367,9 @@ export default function Site() {
         <div className="f-grid">
           <p className="note">
             本サイトは、オリジナル3Dモデル「レピ Repi」の非公式ファン集会ページです。
-            {HEADER_PHOTOS.length > 0
-              ? 'ヘッダーには集会の写真を掲載しています。'
-              : '公式画像は使用していません。'}
           </p>
           <p className="copy">
-            <b>REPI GATHERING</b> — CAT. REPI-001
+            <b>REPI GATHERING</b>
             <br />
             2026 レピちゃん集会
           </p>
