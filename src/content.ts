@@ -2,11 +2,6 @@
  * サイトの文言・記録データ。未確認の開催履歴やテーマは掲載しない。
  */
 
-export const REPI_CHIBI = {
-  src: 'assets/repi-chibi.webp',
-  alt: '黒いロングヘアに猫耳、星の髪飾りと赤いリボン、黒いゴシック調ドレスのレピちゃんのちびイラスト。肉球の看板を持っている',
-}
-
 export interface MemoryAlbum {
   /** 開催日（例: '2026.12.12'） */
   date: string

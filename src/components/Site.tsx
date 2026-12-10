@@ -10,7 +10,7 @@ import {
   Users,
 } from 'lucide-react'
 import { BOOTH_URL, DISCORD_URL, GATHERING, NEXT_GATHERING, VRCHAT_GROUP_URL, X_HASHTAG_URL } from '../config'
-import { MEMORIES, REPI_CHIBI } from '../content'
+import { MEMORIES } from '../content'
 
 const CATCH_TEXT = '治癒様より販売されているアバター「レピ」ちゃんの集会グループです。'
 
@@ -308,10 +308,6 @@ export default function Site() {
                 ))}
               </div>
             </div>
-            <figure className="center-img">
-              <div className="ph"><img src={REPI_CHIBI.src} alt={REPI_CHIBI.alt} /></div>
-              <figcaption>REPI<br />ORIGINAL ILLUSTRATION</figcaption>
-            </figure>
           </div>
         </div>
       </section>
@@ -368,8 +364,8 @@ export default function Site() {
           <p className="note">
             本サイトは、オリジナル3Dモデル「レピ Repi」の非公式ファン集会ページです。
             {HEADER_PHOTOS.length > 0
-              ? 'ヘッダーには集会の写真を掲載しています。本文中のイラストは本ページのためのオリジナルです。'
-              : '掲載イラストは本ページのためのオリジナルで、公式画像は使用していません。'}
+              ? 'ヘッダーには集会の写真を掲載しています。'
+              : '公式画像は使用していません。'}
           </p>
           <p className="copy">
             <b>REPI GATHERING</b> — CAT. REPI-001

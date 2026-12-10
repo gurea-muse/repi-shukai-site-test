@@ -3,7 +3,7 @@
 本番引き渡し版の確認用テスト環境です。本番サイトではありません。
 
 - 集会ページには開発サイトと同じ合言葉の門を戻しています。
-- ヘッダーのスライドショー確認のため、既存のサイト用イラスト2点を仮画像として `src/photos/header/` に配置しています。集会写真ではありません。
+- ヘッダー写真は未配置のため、白い背景で表示されます。
 - GitHub Actionsのワークフローはこのテスト用リポジトリには含めず、ビルド済みファイルを `gh-pages` ブランチから公開しています。
 
 ---
@@ -28,7 +28,7 @@ Vite、React、TypeScript、Tailwind CSSで構成された、レピちゃん集�
 - `公開手順.md` — GitHub Pagesへの公開手順と運用方法
 - `src/photos/header/` — ヘッダー写真の配置場所
 - `src/config.ts` — 集会の基本情報、各リンクのURL、スタッフ専用ページの設定
-- `src/content.ts` — 集会での思い出（Google Driveリンク）とイラストの設定
+- `src/content.ts` — 集会での思い出（Google Driveリンク）の設定
 - `src/components/Site.tsx` — 集会ページ
 - `staff-repi/index.html` — スタッフ専用ページの入口
 - `.github/workflows/deploy.yml` — GitHub Pagesへの自動公開設定
