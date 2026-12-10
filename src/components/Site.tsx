@@ -371,8 +371,6 @@ export default function Site() {
             アバター製作者様の公式サイトではありません
           </p>
           <p className="copy">
-            <b>REPI GATHERING</b>
-            <br />
             © 2026 レピちゃん集会. All rights reserved.
             <br />
             アバター「レピ REPi」の著作権は治癒様に帰属します。
