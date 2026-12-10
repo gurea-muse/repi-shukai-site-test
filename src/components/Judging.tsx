@@ -40,6 +40,73 @@ function loadJson<T>(key: string, fallback: T): T {
   }
 }
 
+/*
+ * 旧版で保存されたデータ（コメント欄の追加前など）や形の崩れたデータでも
+ * ページ全体が真っ白にならないよう、読み込み時に現在の型へ整える。
+ * 欠けた項目は空の値で補い、URL の無い行だけを除く。採点やコメントは保持する。
+ */
+const asRecord = (v: unknown): Record<string, unknown> =>
+  v !== null && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {}
+const asText = (v: unknown): string => (typeof v === 'string' ? v : '')
+const asTextList = (v: unknown): string[] =>
+  Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []
+const asScoreSet = (v: unknown): ScoreSet => {
+  const r = asRecord(v)
+  const out = emptyScoreSet()
+  for (const k of CRITERIA_KEYS) {
+    const n = r[k]
+    out[k] = typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 5 ? n : null
+  }
+  return out
+}
+
+function loadEntries(): Entry[] {
+  const raw = loadJson<unknown>(LS_ENTRIES, [])
+  if (!Array.isArray(raw)) return []
+  return raw
+    .map((v) => {
+      const r = asRecord(v)
+      return {
+        url: asText(r.url),
+        userName: asText(r.userName),
+        atId: asText(r.atId),
+        categories: asTextList(r.categories),
+      }
+    })
+    .filter((e) => e.url !== '')
+}
+
+function loadResultRows(): ResultRow[] {
+  const raw = loadJson<unknown>(LS_RESULTS, [])
+  if (!Array.isArray(raw)) return []
+  return raw
+    .map((v) => {
+      const r = asRecord(v)
+      return {
+        judge: asText(r.judge),
+        url: asText(r.url),
+        userName: asText(r.userName),
+        atId: asText(r.atId),
+        categories: asTextList(r.categories),
+        scores: asScoreSet(r.scores),
+        comment: asText(r.comment),
+      }
+    })
+    .filter((e) => e.url !== '')
+}
+
+function loadScores(): Record<string, ScoreSet> {
+  const raw = asRecord(loadJson<unknown>(LS_SCORES, {}))
+  return Object.fromEntries(Object.entries(raw).map(([url, v]) => [url, asScoreSet(v)]))
+}
+
+function loadComments(): Record<string, string> {
+  const raw = asRecord(loadJson<unknown>(LS_COMMENTS, {}))
+  return Object.fromEntries(
+    Object.entries(raw).filter(([, v]) => typeof v === 'string'),
+  ) as Record<string, string>
+}
+
 const RESULT_HEADERS = ['審査員名', '投稿URL', 'ユーザー名', '@ID', 'カテゴリー', '魅力', '構図', '独創性', 'コメント']
 
 function CategoryTabs({
@@ -86,10 +153,10 @@ function UrlOpenButton({ url }: { url: string }) {
 export default function Judging() {
   const [view, setView] = useState<'judging' | 'results'>('judging')
   const [judgeName, setJudgeName] = useState(() => localStorage.getItem(LS_JUDGE_NAME) ?? '')
-  const [entries, setEntries] = useState<Entry[]>(() => loadJson(LS_ENTRIES, []))
-  const [scores, setScores] = useState<Record<string, ScoreSet>>(() => loadJson(LS_SCORES, {}))
-  const [comments, setComments] = useState<Record<string, string>>(() => loadJson(LS_COMMENTS, {}))
-  const [resultRows, setResultRows] = useState<ResultRow[]>(() => loadJson(LS_RESULTS, []))
+  const [entries, setEntries] = useState<Entry[]>(loadEntries)
+  const [scores, setScores] = useState<Record<string, ScoreSet>>(loadScores)
+  const [comments, setComments] = useState<Record<string, string>>(loadComments)
+  const [resultRows, setResultRows] = useState<ResultRow[]>(loadResultRows)
   const [category, setCategory] = useState('すべて')
   const [resultCategory, setResultCategory] = useState('すべて')
   const [notice, setNotice] = useState('')
