@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -18,8 +18,27 @@ import {
  * レピちゃんフォトコン特設ページ。
  * 文言は「レピちゃんフォトコン_ルール.txt」の原文に忠実に掲載しています。
  * 条件を変える場合は、原文とこのファイルをあわせて直してください。
- * 写真・イラストは使わず、文字と罫線のみで構成しています。
+ * ヘッダー写真は src/photos/photocon/ に置いた場合のみ表示され、無い場合は文字だけのヘッダーになります。
  */
+
+/**
+ * 特設ページのヘッダー写真は src/photos/photocon/ に置くだけで、ビルド時に自動検出されます。
+ * 集会ページ用（src/photos/header/）とは別のフォルダです。
+ * 01.jpg、02.jpg、03.jpg のようなファイル名にすると、その順番で表示されます。
+ * 拡張子は jpg / jpeg / png / webp / avif / gif に対応し、大文字・小文字は問いません。
+ */
+const photoconPhotoModules = import.meta.glob<string>(
+  '../photos/photocon/*.{[jJ][pP][gG],[jJ][pP][eE][gG],[pP][nN][gG],[wW][eE][bB][pP],[aA][vV][iI][fF],[gG][iI][fF]}',
+  { eager: true, query: '?url', import: 'default' },
+)
+
+const PHOTOCON_PHOTOS = Object.entries(photoconPhotoModules)
+  .sort(([pathA], [pathB]) => {
+    const fileNameA = pathA.split('/').pop() ?? pathA
+    const fileNameB = pathB.split('/').pop() ?? pathB
+    return fileNameA.localeCompare(fileNameB, 'ja', { numeric: true, sensitivity: 'base' })
+  })
+  .map(([, src]) => src)
 
 const HASHTAGS = [
   {
@@ -72,10 +91,58 @@ function HashtagRow({ division, tag, searchUrl }: (typeof HASHTAGS)[number]) {
 }
 
 export default function Photocon() {
+  const [photoIdx, setPhotoIdx] = useState(0)
+  const [reduceMotion, setReduceMotion] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+
+  // 動きを減らす設定では、ヘッダー写真を1枚目で静止させる
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => {
+      setReduceMotion(media.matches)
+      if (media.matches) setPhotoIdx(0)
+    }
+    update()
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
+
+  // ヘッダー写真: 約5秒ごとに切り替える。タブが見えていない間は進めない
+  useEffect(() => {
+    if (reduceMotion || PHOTOCON_PHOTOS.length < 2) return
+    const timer = window.setInterval(() => {
+      if (!document.hidden) {
+        setPhotoIdx((index) => (index + 1) % PHOTOCON_PHOTOS.length)
+      }
+    }, 5000)
+    return () => window.clearInterval(timer)
+  }, [reduceMotion])
+
+  const activePhotoIdx = reduceMotion ? 0 : photoIdx
+
   return (
     <>
       {/* HEADER */}
-      <header className="pc-hero">
+      <header className={`pc-hero${PHOTOCON_PHOTOS.length > 0 ? ' has-photos' : ''}`}>
+        {PHOTOCON_PHOTOS.length > 0 && (
+          <>
+            <div className="hero-photos">
+              {PHOTOCON_PHOTOS.map((src, index) => (
+                <img
+                  key={src}
+                  className={`hero-photo${index === activePhotoIdx ? ' is-active' : ''}`}
+                  src={src}
+                  alt={index === activePhotoIdx ? 'レピちゃんフォトコンの写真' : ''}
+                  aria-hidden={index !== activePhotoIdx}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              ))}
+            </div>
+            <div className="hero-photo-overlay" aria-hidden="true"></div>
+          </>
+        )}
         <div className="pc-top">
           <span className="brand">
             <span className="dot" aria-hidden="true"></span>REPI GATHERING
@@ -97,6 +164,24 @@ export default function Photocon() {
           </p>
           <p className="pc-period-full">2026年12月12日（土）〜12月25日（金）23:59</p>
         </div>
+        {PHOTOCON_PHOTOS.length > 0 && (
+          <div className="hero-photo-status pc-photo-status" aria-hidden="true">
+            <span>
+              PHOTO {String(activePhotoIdx + 1).padStart(2, '0')} /{' '}
+              {String(PHOTOCON_PHOTOS.length).padStart(2, '0')}
+            </span>
+            {PHOTOCON_PHOTOS.length > 1 && (
+              <span className="hero-photo-bars">
+                {PHOTOCON_PHOTOS.map((src, index) => (
+                  <span
+                    key={src}
+                    className={index === activePhotoIdx ? 'is-active' : undefined}
+                  ></span>
+                ))}
+              </span>
+            )}
+          </div>
+        )}
       </header>
 
       <main className="wrap pc-main">

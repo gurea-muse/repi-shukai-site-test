@@ -691,6 +691,43 @@ footer .copy b { color: var(--foreground); font-weight: 500; }
 .pc-period b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.03em; color: var(--accent); }
 .pc-period-full { margin-top: 0.8rem; font-family: var(--font-jp); font-size: 0.85rem; color: var(--muted-fg); letter-spacing: 0.06em; }
 
+/* 特設ページのヘッダー写真がある場合のみ。集会ページと同じ考え方で、
+   2048x1446の写真全体が切れずに見える横幅いっぱいの同じ比率にし、
+   高さの上限・下限も拡大演出も付けない。スマートフォンでも左右を切らない。
+   写真の下部には題名と応募期間が重なる。写真が無い場合は上の文字だけのヘッダーのまま */
+.pc-hero.has-photos {
+  position: relative; width: 100%; aspect-ratio: 2048 / 1446;
+  overflow: hidden; background: #171713; color: #ffffff;
+}
+.pc-hero.has-photos .pc-top {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 4;
+  border-bottom-color: rgba(255, 255, 255, 0.42);
+}
+.pc-hero.has-photos .pc-top .brand .dot { background: #e05263; }
+.pc-hero.has-photos .pc-back { color: #ffffff; }
+.pc-hero.has-photos .pc-back:hover { color: #ffffff; }
+.pc-hero.has-photos .pc-hero-body {
+  position: absolute; z-index: 3; left: 0; right: 0; bottom: 0;
+  padding: 0 0 clamp(1.4rem, 4vw, 2.8rem);
+}
+.pc-hero.has-photos .pc-kicker { color: #ffffff; opacity: 0.92; }
+.pc-hero.has-photos .pc-period {
+  color: #ffffff; border-color: rgba(255, 255, 255, 0.66);
+  background: rgba(12, 12, 10, 0.44);
+}
+.pc-hero.has-photos .pc-period b { color: #ffffff; }
+.pc-hero.has-photos .pc-period-full { color: #ffffff; opacity: 0.9; }
+.pc-hero.has-photos .pc-photo-status { top: 4.5rem; bottom: auto; }
+@media (max-width: 640px) {
+  /* 枠は写真の比率のまま高くせず、文字のほうを詰める */
+  .pc-hero.has-photos .pc-hero-body { padding-bottom: 0.8rem; }
+  .pc-hero.has-photos .pc-kicker { font-size: 0.58rem; letter-spacing: 0.18em; }
+  .pc-hero.has-photos .pc-title { margin-top: 0.35rem; font-size: clamp(1.35rem, 7vw, 2rem); }
+  .pc-hero.has-photos .pc-period { margin-top: 0.55rem; padding: 0.35rem 0.6rem; font-size: 0.7rem; }
+  .pc-hero.has-photos .pc-period-full { margin-top: 0.35rem; font-size: 0.7rem; }
+  .pc-hero.has-photos .pc-photo-status { top: 4.1rem; width: 7.5rem; padding: 0.4rem 0.55rem 0.5rem; }
+}
+
 .pc-main { padding-bottom: clamp(4rem, 9vw, 6rem); }
 .pc-sec { padding-top: clamp(2.8rem, 7vw, 4.5rem); }
 .pc-h { display: flex; align-items: center; gap: 0.7rem; font-family: var(--font-jp); }
