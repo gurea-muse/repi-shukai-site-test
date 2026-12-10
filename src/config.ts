@@ -4,7 +4,7 @@
  */
 
 /** テスト環境用：集会ページの合言葉（開発サイトと同じ。目隠しであり本物のセキュリティではない） */
-export const SITE_PASSWORD = 'repi2026'
+export const SITE_PASSWORD = 'sabernelo'
 
 /** sessionStorage に「開錠済み」を記録するキー */
 export const GATE_SESSION_KEY = 'repi-gate-unlocked'
@@ -14,7 +14,7 @@ export const GATE_SESSION_KEY = 'repi-gate-unlocked'
  * 変更する場合はここだけを変えれば OK。
  * ※これも目隠しであって本物のセキュリティではない（平文でコード内に含まれる）。
  */
-export const STAFF_PASSWORD = 'repi-staff-2026'
+export const STAFF_PASSWORD = 'sabernelo'
 
 /** スタッフページ用 sessionStorage キー */
 export const STAFF_GATE_SESSION_KEY = 'repi-staff-gate-unlocked'
