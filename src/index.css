@@ -495,14 +495,6 @@ footer .copy b { color: var(--foreground); font-weight: 500; }
 .staff-sec { padding-top: clamp(2.8rem, 7vw, 4.5rem); }
 .staff-h { display: flex; align-items: center; gap: 0.6rem; }
 .staff-h .icon { width: 1.6rem; height: 1.6rem; color: var(--accent); }
-.flow-list { border-top: 1px solid var(--border-strong); list-style: none; margin: 0; padding: 0; }
-.flow-row {
-  display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: baseline;
-  padding: 1.05rem 0.2rem; border-bottom: 1px solid var(--border);
-}
-.flow-idx { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); letter-spacing: 0.06em; }
-.flow-title { font-family: var(--font-jp); font-size: 1rem; font-weight: 700; letter-spacing: 0.03em; }
-.flow-body { margin-top: 0.35rem; font-family: var(--font-jp); font-size: 0.9rem; color: var(--muted-fg); line-height: 1.85; }
 .staff-note {
   margin: 0 0 clamp(4rem, 9vw, 6rem);
   border: 1px solid var(--border-strong); border-radius: var(--radius);
