@@ -43,6 +43,16 @@ export const GATHERING = {
   hashtag: '#レピちゃん集会',
 } as const
 
+/**
+ * 次回開催の日時です。開催のたびに、この1か所だけを書き換えてください。
+ * date は「2026.12.12」のように年月日をドット区切りで記載します（曜日は自動で表示されます）。
+ * 次回が未定の場合は date を空欄（''）にすると、「月に一回」の表示に戻ります。
+ */
+export const NEXT_GATHERING = {
+  date: '2026.12.12',
+  time: '22:00',
+}
+
 /** BOOTH — レピ Repi */
 export const BOOTH_URL = 'https://booth.pm/ja/items/9016663'
 

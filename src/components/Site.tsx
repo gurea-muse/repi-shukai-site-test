@@ -9,7 +9,7 @@ import {
   ShoppingBag,
   Users,
 } from 'lucide-react'
-import { BOOTH_URL, DISCORD_URL, GATHERING, VRCHAT_GROUP_URL, X_HASHTAG_URL } from '../config'
+import { BOOTH_URL, DISCORD_URL, GATHERING, NEXT_GATHERING, VRCHAT_GROUP_URL, X_HASHTAG_URL } from '../config'
 import { MEMORIES, REPI_CHIBI } from '../content'
 
 const CATCH_TEXT = '治癒様より販売されているアバター「レピ」ちゃんの集会グループです。'
@@ -31,6 +31,27 @@ const HEADER_PHOTOS = Object.entries(headerPhotoModules)
     return fileNameA.localeCompare(fileNameB, 'ja', { numeric: true, sensitivity: 'base' })
   })
   .map(([, src]) => src)
+
+
+/**
+ * 次回開催日の表示用文字列（例: 2026.12.12（土））を組み立てます。
+ * 日付はUTCとして解釈するため、閲覧者のタイムゾーンにより曜日がずれることはありません。
+ * 未設定または不正な日付の場合は null を返し、「月に一回」の表示に切り替えます。
+ */
+function nextGatheringLabel(): string | null {
+  const m = NEXT_GATHERING.date.trim().match(/^(\d{4})[.\-](\d{1,2})[.\-](\d{1,2})$/)
+  if (!m) return null
+  const [year, month, day] = [Number(m[1]), Number(m[2]), Number(m[3])]
+  const date = new Date(Date.UTC(year, month - 1, day))
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
+    return null
+  }
+  const weekday = ['日', '月', '火', '水', '木', '金', '土'][date.getUTCDay()]
+  return `${year}.${String(month).padStart(2, '0')}.${String(day).padStart(2, '0')}（${weekday}）`
+}
+
+const NEXT_GATHERING_LABEL = nextGatheringLabel()
+const NEXT_GATHERING_TIME = NEXT_GATHERING.time.trim() || GATHERING.startTime
 
 export default function Site() {
   const [headerPhotoIdx, setHeaderPhotoIdx] = useState(0)
@@ -181,7 +202,11 @@ export default function Site() {
           <p className="en">VRCHAT FAN GATHERING — {GATHERING.hashtag}</p>
           <p className="next">
             <Calendar className="icon" aria-hidden="true" />
-            MONTHLY — <b>月に一回 22:00から</b>
+            {NEXT_GATHERING_LABEL ? (
+              <>NEXT — <b>次回開催 {NEXT_GATHERING_LABEL} {NEXT_GATHERING_TIME}から</b></>
+            ) : (
+              <>MONTHLY — <b>月に一回 {GATHERING.startTime}から</b></>
+            )}
           </p>
         </div>
         <p className="hero-side" aria-hidden="true">
@@ -214,12 +239,12 @@ export default function Site() {
       <div className="wrap">
         <div className="spec" role="list" aria-label="集会の基本情報">
           <div role="listitem">
-            <p className="k"><Calendar className="icon" aria-hidden="true" />DATE / 開催</p>
-            <p className="v">月に一回</p>
+            <p className="k"><Calendar className="icon" aria-hidden="true" />DATE / {NEXT_GATHERING_LABEL ? '次回開催' : '開催'}</p>
+            <p className="v">{NEXT_GATHERING_LABEL ? <span className="mono">{NEXT_GATHERING_LABEL}</span> : '月に一回'}</p>
           </div>
           <div role="listitem">
             <p className="k"><Clock className="icon" aria-hidden="true" />TIME / 時間</p>
-            <p className="v"><span className="mono">22:00</span>から</p>
+            <p className="v"><span className="mono">{NEXT_GATHERING_LABEL ? NEXT_GATHERING_TIME : GATHERING.startTime}</span>から</p>
           </div>
           <div role="listitem">
             <p className="k"><MapPin className="icon" aria-hidden="true" />PLACE / 場所</p>
